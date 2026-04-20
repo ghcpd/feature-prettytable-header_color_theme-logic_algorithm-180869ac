@@ -1,0 +1,52 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: jazzband/prettytable
+- Local repo: /tmp/bugbash_feature-prettytable-header_color_theme-logic_algorithm-180869ac_claude-opus-4.6_ubs72_lv/repo  (read & edit files here)
+- Docker container: bugbash-26afddcc  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Colored table output broken after latest update
+
+Hi, I just upgraded prettytable to the latest version and the colored tables I generate for our internal dashboards are now visually broken.
+
+We use the OCEAN theme with ColorTable to produce nicely colored terminal reports. After the upgrade, the colors in the table seem to "drop out" at seemingly random spots — specifically it looks like the text color disappears right after the corner/intersection characters in the table borders. The header row also seems to have some extra coloring applied that wasn't there before, making it look different from what we had.
+
+Before the upgrade, the whole table had a consistent color scheme — the text between the borders was always in the theme's base color. Now it seems like the color resets to the plain terminal default after every "+" character in the border, so the data and headers lose their styling partway through each line.
+
+This is causing issues for us because we pipe the output to a log viewer that renders ANSI codes, and the reports now look really inconsistent — some parts are colored and some aren't.
+
+I'm not sure what happened — maybe a dependency update changed how escape sequences are handled? Or maybe there's some new terminal compatibility setting I need to enable? We're on Linux with Python 3.10 and have colorama installed.
+
+This happens with all the built-in themes that have colors (OCEAN, HIGH_CONTRAST, etc.) — only the default unstyled theme seems unaffected.
+
+Would appreciate any help, our team relies on these reports daily.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-26afddcc bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-prettytable-header_color_theme-logic_algorithm-180869ac_claude-opus-4.6_ubs72_lv/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-26afddcc bash -c "cd /repo && python3 -m pytest tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[False-True] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-False] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True0] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True1] -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-prettytable-header_color_theme-logic_algorithm-180869ac_claude-opus-4.6_ubs72_lv/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-prettytable-header_color_theme-logic_algorithm-180869ac_claude-opus-4.6_ubs72_lv/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-26afddcc bash -c "cd /repo && python3 -m pytest tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[False-True] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-False] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True0] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True1] -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-prettytable-header_color_theme-logic_algorithm-180869ac_claude-opus-4.6_ubs72_lv/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
