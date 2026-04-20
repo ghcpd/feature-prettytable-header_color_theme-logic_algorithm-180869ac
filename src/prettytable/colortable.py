@@ -156,21 +156,9 @@ class ColorTable(PrettyTable):
         self._junction_char = (
             theme.junction_color
             + theme.junction_char
-            + theme.default_color
             + RESET_CODE
+            + theme.default_color
         )
-
-    def _get_header_color(self) -> str:
-        """Return the effective header color, falling back to default_color."""
-        theme = self._theme
-        return theme.header_color if theme.header_color else theme.default_color
-
-    def _stringify_header(self, options) -> str:
-        header_color = self._get_header_color()
-        result = super()._stringify_header(options)
-        if header_color:
-            return header_color + result + RESET_CODE + self._theme.default_color
-        return result
 
     def get_string(self, **kwargs) -> str:
         return super().get_string(**kwargs) + RESET_CODE
